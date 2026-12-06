@@ -26,14 +26,39 @@ and evidence as gates.
 Trigger phrases: "write a case study", "buat case study", "customer success story", "anonymise this
 client story".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/case-study-builder` | `.claude/skills/case-study-builder` |
+| OpenAI Codex | `~/.agents/skills/case-study-builder` | `.agents/skills/case-study-builder` |
+| OpenCode | `~/.config/opencode/skills/case-study-builder` | `.opencode/skills/case-study-builder` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/case-study-builder.git ~/.claude/skills/case-study-builder
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/case-study-builder.git ~/.agents/skills/case-study-builder
+```
+
+Older Codex builds read `~/.codex/skills/case-study-builder` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -84,7 +109,7 @@ business; replace with verified evidence before use.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 6/10 cases, mean score 72.0.
+Status: passed 9/10 cases (mean score 87.6) on 2026-12-06.
 
 ## Regional notes
 
